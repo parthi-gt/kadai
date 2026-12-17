@@ -25,6 +25,7 @@ export default defineConfig({
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
+    baseURL: "http://localhost:3000",
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',
 
@@ -49,6 +50,7 @@ export default defineConfig({
       use: { ...devices['Desktop Safari'] },
     },
 
+    
     /* Test against mobile viewports. */
     // {
     //   name: 'Mobile Chrome',
@@ -69,7 +71,11 @@ export default defineConfig({
     //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
     // },
   ],
-
+webServer: {
+  command: "npm run dev",
+  url: "http://localhost:3000",
+  reuseExistingServer: !process.env.CI,
+},
   /* Run your local dev server before starting the tests */
   // webServer: {
   //   command: 'npm run start',
