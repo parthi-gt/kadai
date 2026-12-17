@@ -47,3 +47,11 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+/generated/prisma
+
+/dev.db
+.claude/
+.windsurf/
+.agents/
+skills-lock.json
