@@ -11,3 +11,10 @@ test("shows the correct price for the phone", async ({ page }) => {
   const phone = page.getByTestId("product").filter({ hasText: "Nova X5 Smartphone" });
   await expect(phone).toContainText("₹14,999.00");
 });
+
+test("opens the product detail page", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Nova X5 Smartphone" }).click();
+  await expect(page).toHaveURL(/\/products\/\d+$/, { timeout: 15000 });
+  await expect(page.getByText("In stock: 20")).toBeVisible({ timeout: 15000 });
+});
